@@ -1,92 +1,156 @@
-// ====== Prikupi sve DOM elemente ======
-const canvas = document.getElementById("board");
-const ctx = canvas.getContext("2d");
+// ======= Vision Board Logic =======
 
-const colorPicker = document.getElementById("colorPicker");
-const brushSize = document.getElementById("brushSize");
-const clearBtn = document.getElementById("clearBtn");
+// Odaberi glavni element
+const board = document.getElementById("board");
+const addNoteBtn = document.getElementById("addNoteBtn");
+const addImageBtn = document.getElementById("addImageBtn");
+const addQuoteBtn = document.getElementById("addQuoteBtn");
 const saveBtn = document.getElementById("saveBtn");
-const eraserBtn = document.getElementById("eraserBtn");
+const clearBtn = document.getElementById("clearBtn");
 
-// ====== Pocetne postavke ======
-let drawing = false;
-let currentColor = colorPicker.value;
-let isErasing = false;
+// Boje za ljepljive bilješke
+const colors = ["color1", "color2", "color3", "color4", "color5", "color6"];
 
+// Primjeri slika i citata
+const sampleImages = [
+  "slike/slika1.jpg",
+  "slike/slika2.jpg",
+  "slike/slika3.jpg",
+  "slike/slika4.jpg"
+];
 
-// ====== Funkcije crtanja ======
-function startDraw(e) {
-  drawing = true;
-  draw(e);
+const sampleQuotes = [
+  "“Svaka dovoljno napredna tehnologija jednaka je magiji.” –Arthur C. Clarke ",
+  "“Tehnologija je riječ koja opisuje nešto što još ne funkcionira.” - Douglas Adams",
+  "“Ne osnivate zajednice. Zajednice već postoje. Pitanje koje treba postaviti je kako im možete pomoći da budu bolje.”– Mark Zuckerberg"
+];
+
+// ======= Usluzni program za stvaranje stavki koje se mogu povlaciti i brisati =======
+function makeDraggable(el) {
+  let offsetX, offsetY;
+
+  // Kreiranje delete (X) button
+  const delBtn = document.createElement("button");
+  delBtn.textContent = "📌";
+  delBtn.className = "delete-btn";
+  el.appendChild(delBtn);
+
+  // Brisanje elementa na click
+  delBtn.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent starting drag
+    el.remove();
+  });
+
+  // logika povlacenja
+  el.addEventListener("mousedown", dragStart);
+
+  function dragStart(e) {
+    if (e.target === delBtn) return; // preskoci povlacenja ako se klikne X
+    offsetX = e.clientX - el.offsetLeft;
+    offsetY = e.clientY - el.offsetTop;
+    document.addEventListener("mousemove", drag);
+    document.addEventListener("mouseup", dragEnd);
+  }
+
+  function drag(e) {
+    e.preventDefault();
+    el.style.left = e.clientX - offsetX + "px";
+    el.style.top = e.clientY - offsetY + "px";
+  }
+
+  function dragEnd() {
+    document.removeEventListener("mousemove", drag);
+    document.removeEventListener("mouseup", dragEnd);
+  }
 }
 
-function endDraw() {
-  drawing = false;
-  ctx.beginPath();
+// ======= Dodaj Post It =======
+addNoteBtn.addEventListener("click", () => {
+  const note = document.createElement("div");
+  note.className = "note " + colors[Math.floor(Math.random() * colors.length)];
+  note.contentEditable = "true";
+  note.style.left = Math.random() * 500 + "px";
+  note.style.top = Math.random() * 300 + "px";
+  note.textContent = "Napiši nešto...";
+  makeDraggable(note);
+  board.appendChild(note);
+});
+
+// ======= Dodatj sliku =======
+addImageBtn.addEventListener("click", () => {
+  const div = document.createElement("div");
+  div.className = "pinned-img";
+  div.style.left = Math.random() * 400 + "px";
+  div.style.top = Math.random() * 250 + "px";
+  const img = document.createElement("img");
+  img.src = sampleImages[Math.floor(Math.random() * sampleImages.length)];
+  div.appendChild(img);
+  makeDraggable(div);
+  board.appendChild(div);
+});
+
+// ======= Dodaj citat =======
+addQuoteBtn.addEventListener("click", () => {
+  const q = document.createElement("div");
+  q.className = "quote";
+  q.textContent = sampleQuotes[Math.floor(Math.random() * sampleQuotes.length)];
+  q.style.left = Math.random() * 400 + "px";
+  q.style.top = Math.random() * 250 + "px";
+  q.contentEditable = "true";
+  makeDraggable(q);
+  board.appendChild(q);
+});
+
+// ======= Snimi Visual Board =======
+saveBtn.addEventListener("click", saveBoard);
+
+function saveBoard() {
+  const items = [];
+  document.querySelectorAll("#board > div").forEach((el) => {
+    const data = {
+      type: el.classList.contains("note")
+        ? "note"
+        : el.classList.contains("quote")
+        ? "quote"
+        : "image",
+      className: el.className,
+      html: el.innerHTML,
+      left: el.style.left,
+      top: el.style.top,
+    };
+    items.push(data);
+  });
+  localStorage.setItem("visionBoardItems", JSON.stringify(items));
+  alert("Board saved!");
 }
 
-function draw(e) {
-  if (!drawing) return;
-
-  const rect = canvas.getBoundingClientRect();
-
-  // Prilagodite polozaj misa velicini ploce
-  const scaleX = canvas.width / rect.width;
-  const scaleY = canvas.height / rect.height;
-
-  const clientX = e.clientX || e.touches?.[0]?.clientX;
-  const clientY = e.clientY || e.touches?.[0]?.clientY;
-
-  const x = (clientX - rect.left) * scaleX;
-  const y = (clientY - rect.top) * scaleY;
-
-  ctx.lineWidth = brushSize.value;
-  ctx.lineCap = "round";
-  ctx.strokeStyle = isErasing ? "#FFFFFF" : currentColor;
-
-  ctx.lineTo(x, y);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x, y);
+// ======= Ucitaj Visual Board =======
+function loadBoard() {
+  const data = localStorage.getItem("visionBoardItems");
+  if (!data) return;
+  const items = JSON.parse(data);
+  items.forEach((item) => {
+    const div = document.createElement("div");
+    div.className = item.className;
+    div.style.left = item.left;
+    div.style.top = item.top;
+    div.innerHTML = item.html;
+    if (item.type !== "image") div.contentEditable = "true";
+    makeDraggable(div);
+    board.appendChild(div);
+  });
 }
+loadBoard();
 
-// ====== Mouse Events ======
-canvas.addEventListener("mousedown", startDraw);
-canvas.addEventListener("mouseup", endDraw);
-canvas.addEventListener("mousemove", draw);
-
-// ====== Touch Events (mobile/tablet) ======
-canvas.addEventListener("touchstart", startDraw);
-canvas.addEventListener("touchmove", (e) => {
-  draw(e);
-  e.preventDefault();
-});
-canvas.addEventListener("touchend", endDraw);
-
-// ====== Toolbar Logic ======
-colorPicker.addEventListener("input", () => {
-  currentColor = colorPicker.value;
-  isErasing = false;
-});
-
-eraserBtn.addEventListener("click", () => {
-  isErasing = !isErasing;
-  eraserBtn.textContent = isErasing ? "Piši" : "Briši";
-});
-
+// ======= Ocisti Visual Board =======
 clearBtn.addEventListener("click", () => {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (confirm("Clear the board?")) {
+    board.innerHTML = "";
+    localStorage.removeItem("visionBoardItems");
+  }
 });
 
-saveBtn.addEventListener("click", () => {
-  const image = canvas.toDataURL("image/png");
-  const link = document.createElement("a");
-  link.href = image;
-  link.download = "moj_crtez.png";
-  link.click();
-});
-
-// ====== Snimanje Whiteboarda kao PDF ======
+// ====== Snimanje VisionBoard-a kao PDF ======
 
 const exportPdfBtn = document.getElementById("exportPdfBtn");
 
@@ -94,7 +158,7 @@ exportPdfBtn.addEventListener("click", () => {
     window.print();
 });
 
-// ====== Slanje Whiteboarda preko e-maila ======
+// ====== Slanje VisionBoarda putem e-maila ======
 
 const emailModal = document.getElementById("emailModal");
 const emailInput = document.getElementById("emailInput");
