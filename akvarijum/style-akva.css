@@ -1,0 +1,35 @@
+body {
+     font-family: "Segoe UI", Tahoma, sans-serif;
+    margin: 0;
+    padding: 30px;
+    text-align: center;
+    background-image: url("pozadina.png");
+    background-size: cover;      
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+}
+
+.buttons {
+    margin-bottom: 20px;
+}
+
+button:hover {
+  background: #230ead;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    background: #230ead;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+canvas {
+    background: white;
+    border: 2px solid #230ead;
+}
+
