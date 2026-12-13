@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akvarijum</title>
+    <link rel="stylesheet" href="style-akva.css">
+</head>
+<body>
+
+    <h1>Akvarijum</h1>
+
+    <div class="buttons">
+        <label for="colorPicker">Boja vode:</label>
+    <input type="color" id="colorPicker" value="#4fb3e8">
+
+        <button id="addRibaBtn">Ribe</button>
+        <button id="saveBoardBtn">Dekoracija</button>
+        <button id="clearBoardBtn">Očisti akvarijum</button>
+        <button id="saveBtn">Snimi kao PNG</button>
+        <button id="exportPdfBtn">Snimi kao PDF</button>
+        
+    </div>
+
+<div id="ribaModal" class="modal">
+    <div class="modal-content">
+        <h3>Odaberi ribu</h3>
+        <div class="ponuda">
+            <button class="riba-opcija" data-simbol="🐠">🐠 Zlatna ribica</button>
+            <button class="riba-opcija" data-simbol="🐟">🐟 Plava riba</button>
+            <button class="riba-opcija" data-simbol="🐡">🐡 Riba jez</button>
+            <button class="riba-opcija" data-simbol="🦀">🦀 Rak</button>
+            <button class="riba-opcija" data-simbol="🐙">🐙 Hobotnica</button>
+        </div>
+        <div class="modal-buttons">
+            <button id="modalCancel">Zatvori</button>
+        </div>
+    </div>
+</div>
+
+<div id="dekoracijaModal" class="modal">
+    <div class="modal-content">
+        <h3>Odaberi dekoraciju</h3>
+        <div class="ponuda">
+            <button class="dekoracija-opcija" data-simbol="pijesakBtn">🏖️ Pijesak</button>
+            <button class="dekoracija-opcija" data-simbol="🐚">🐚 Skoljka</button>
+            <button class="dekoracija-opcija" data-simbol="🌿">🌿 Alge</button>
+            <button class="dekoracija-opcija" data-simbol="🌑">🌑 Kamencic</button>
+        </div>
+        <div class="modal-buttons">
+            <button id="modalCancel">Zatvori</button>
+        </div>
+    </div>
+</div>
+
+
+
+    <div id="pijesak"></div>
+    <canvas id="voda"></canvas>
+
+
+    <footer>
+        <p>Web programiranje 2026 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+    </footer>
+
+    <script src="javascript-akvarijum.js"></script>
+</body>
+</html>

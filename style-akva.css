@@ -1,0 +1,68 @@
+body {
+     font-family: "Segoe UI", Tahoma, sans-serif;
+    margin: 0; 
+    overflow: hidden;
+    text-align: center;
+    /*background-image: url("pozadina.png");
+    background-size: cover;      
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; */
+}
+
+.buttons {
+    margin-bottom: 20px;
+}
+
+button:hover {
+  background: #230ead;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    background: #230ead;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+canvas {
+    background: rgb(112, 188, 255);
+   display: block; 
+}
+.riba {
+  position: absolute;
+  font-size: 48px;
+  cursor: grab;
+  user-select: none;
+  z-index: 2;
+}
+
+.riba.dragging {
+  opacity: 0.5;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+#pijesak {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 80px;
+  background-color: transparent;
+  z-index: 1;          /* iznad canvasa, ispod riba (one imaju z-index: 2) */
+  pointer-events: none; /* da ne smeta pri vučenju riba */
+}
+
