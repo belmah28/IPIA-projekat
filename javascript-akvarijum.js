@@ -128,6 +128,15 @@ clearBtn.addEventListener("click", () => {
   }
 });
 
+const PNGBtn = document.getElementById("PNGBtn");
+PNGBtn.addEventListener("click", () => {
+  const image = voda.toDataURL("image/png");
+  const link = document.createElement("a");
+  link.href = image;
+  link.download = "moj_akvarijum.png";
+  link.click();
+});
+
 
 //snimanje kao PDF
 const exportPdfBtn = document.getElementById("exportPdfBtn");
