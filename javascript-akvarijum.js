@@ -1,4 +1,3 @@
-// ====== Prikupi sve DOM elemente ======
 
 const colorPicker = document.getElementById("colorPicker");
 const voda = document.getElementById("voda");
@@ -7,9 +6,13 @@ let bojaVode = "#4fb3e8";
 
 const addRibaBtn = document.getElementById("addRibaBtn");
 const ribaModal = document.getElementById("ribaModal");
-const modalCancel = document.getElementById("modalCancel");
+const modalRibaCancel = document.getElementById("modalRibaCancel");
 
-// ====== Canvas preko cijele stranice ======
+const adddekorBtn = document.getElementById("adddekorBtn");
+const dekoracijaModal = document.getElementById("dekoracijaModal");
+const modalDekorCancel = document.getElementById("modalDekorCancel");
+
+//canvas preko cijele stranice 
 function podesiVelicinu() {
   voda.width = window.innerWidth;
   voda.height = window.innerHeight;
@@ -17,7 +20,7 @@ function podesiVelicinu() {
 window.addEventListener("resize", podesiVelicinu);
 podesiVelicinu();
 
-// ====== Boja vode ======
+//boja vode
 voda.style.backgroundColor = bojaVode;
 
 colorPicker.addEventListener("input", () => {
@@ -25,12 +28,12 @@ colorPicker.addEventListener("input", () => {
   voda.style.backgroundColor = bojaVode;
 });
 
-// ====== Pop-up za ribe ======
+// popup za ribe
 addRibaBtn.addEventListener("click", () => {
   ribaModal.style.display = "block";
 });
 
-modalCancel.addEventListener("click", () => {
+modalRibaCancel.addEventListener("click", () => {
   ribaModal.style.display = "none";
 });
 
@@ -42,7 +45,7 @@ document.querySelectorAll(".riba-opcija").forEach(dugme => {
   });
 });
 
-// ====== Vučenje ======
+
 let draggedElement = null;
 let pomakX = 0;
 let pomakY = 0;
@@ -79,8 +82,11 @@ function napraviElement(simbol, klasa) {
 function createRiba(simbol) {
   return napraviElement(simbol, "riba");
 }
+function createDekoracija(simbol) {
+  return napraviElement(simbol, "dekoracija");
+}
 
-// ====== Spuštanje ======
+//spuštanje
 document.addEventListener("dragover", (e) => {
   e.preventDefault();
 });
@@ -93,7 +99,37 @@ document.addEventListener("drop", (e) => {
   }
 });
 
-// ====== Snimanje PDF ======
+// popup za dekoraciju
+adddekorBtn.addEventListener("click", () => {
+  dekoracijaModal.style.display = "block";
+});
+
+modalDekorCancel.addEventListener("click", () => {
+  dekoracijaModal.style.display = "none";
+});
+
+document.querySelectorAll(".dekoracija-opcija").forEach(dugme => {
+  dugme.addEventListener("click", () => {
+    const dekoracija = createDekoracija(dugme.dataset.simbol);
+    document.body.appendChild(dekoracija);
+    dekoracijaModal.style.display = "none";
+  });
+});
+
+
+// ocisti akvarijum 
+const clearBtn = document.getElementById("clearBtn");
+
+clearBtn.addEventListener("click", () => {
+  if (confirm("Da li ste sigurni da zelite ocistiti akvarijum?")) {
+    document.querySelectorAll(".riba, .dekoracija").forEach(element => {
+            element.remove();
+    });
+  }
+});
+
+
+//snimanje kao PDF
 const exportPdfBtn = document.getElementById("exportPdfBtn");
 
 exportPdfBtn.addEventListener("click", () => {

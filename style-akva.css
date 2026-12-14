@@ -40,6 +40,14 @@ canvas {
   z-index: 2;
 }
 
+.dekoracija {
+  position: absolute;
+  font-size: 40px;
+  cursor: grab;
+  user-select: none;
+  z-index: 2;
+}
+
 .riba.dragging {
   opacity: 0.5;
 }
@@ -55,6 +63,45 @@ canvas {
   background: rgba(0, 0, 0, 0.5);
 }
 
+.modal-content {
+  position: relative;
+  background: white;
+  width: 350px;
+  margin: 10% auto;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  z-index: 11;
+}
+
+.ponuda {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dekoracija-opcija,
+.riba-opcija {
+  padding: 12px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background-color: #e0f2f1;
+  font-size: 16px;
+  pointer-events: auto;
+}
+
+.dekoracija-opcija:hover,
+.riba-opcija:hover {
+  background-color: #b2dfdb;
+}
+
+.modal-buttons button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
 #pijesak {
   position: fixed;
   left: 0;
@@ -62,7 +109,7 @@ canvas {
   width: 100%;
   height: 80px;
   background-color: transparent;
-  z-index: 1;          /* iznad canvasa, ispod riba (one imaju z-index: 2) */
-  pointer-events: none; /* da ne smeta pri vučenju riba */
+  z-index: 1;         
+  pointer-events: none; 
 }
 
