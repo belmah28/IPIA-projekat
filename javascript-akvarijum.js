@@ -83,7 +83,14 @@ function createRiba(simbol) {
   return napraviElement(simbol, "riba");
 }
 function createDekoracija(simbol) {
+    if (simbol === "Pijesak") {
+        const pijesak = document.createElement("div");
+        pijesak.classList.add("pijesak");
+        pijesak.id = "pijesak";
+        return pijesak;}
+{
   return napraviElement(simbol, "dekoracija");
+}
 }
 
 //spuštanje
@@ -122,7 +129,7 @@ const clearBtn = document.getElementById("clearBtn");
 
 clearBtn.addEventListener("click", () => {
   if (confirm("Da li ste sigurni da zelite ocistiti akvarijum?")) {
-    document.querySelectorAll(".riba, .dekoracija").forEach(element => {
+    document.querySelectorAll(".riba, .dekoracija, .pijesak").forEach(element => {
             element.remove();
     });
   }
