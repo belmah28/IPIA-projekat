@@ -1,0 +1,10 @@
+body {
+    margin: 0;
+    font-family: "Raleway", sans-serif;
+    color: #323232;
+    line-height: 1.6;
+    background-color: #ffffff;
+    font-family: "Segoe UI", Tahoma, sans-serif; 
+    overflow: hidden;
+    text-align: center;
+}

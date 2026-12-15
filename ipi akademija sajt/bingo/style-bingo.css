@@ -1,0 +1,78 @@
+body {
+    margin: 0;
+    font-family: "Raleway", sans-serif;
+    color: #323232;
+    line-height: 1.6;
+    background-color: #96b3f3;
+    font-family: "Segoe UI", Tahoma, sans-serif; 
+    overflow: hidden;
+    text-align: center;
+}
+.buttons {
+    margin-bottom: 20px;
+}
+
+button:hover {
+  background: #230ead;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    background: #230ead;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+th, td {
+  border: 3px solid #000000;
+  border-radius: 10px;
+  padding: 25px;
+}
+
+table {
+    margin: 0 auto;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 25px;
+    width: 400px;
+    max-width: 85%;
+    border-radius: 12px;
+    text-align: left;
+    position: relative;
+}
+
+.modal-content h2 {
+    text-align: center;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#closeModalBtn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    cursor: pointer;
+}
