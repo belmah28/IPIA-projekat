@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPI Akademija | Kontakt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="topbar" class="topbar"></div>
+  <header id="site-header" class="header"></header>
+  <main class="container page-content">
+    <h1>Kontakt</h1>
+    <div class="two-columns">
+      <section>
+        <p>📍 <span id="contact-address"></span></p>
+        <p>📞 <span id="contact-phone"></span></p>
+        <p>✉️ <span id="contact-email"></span></p>
+        <p>🕗 Radno vrijeme: <span id="contact-hours"></span></p>
+        <div id="people-list"></div>
+      </section>
+      <form class="form" id="contact-form">
+        <h3>Kontakt forma</h3>
+        <input type="email" id="email" placeholder="Vaš e-mail" required>
+        <textarea id="message" rows="5" placeholder="Poruka" required></textarea>
+        <p class="error" id="form-error"></p>
+        <button class="btn" type="submit">Pošalji</button>
+      </form>
+    </div>
+    <h2>Naša lokacija</h2>
+    <iframe class="map" title="Mapa" src="https://maps.google.com/maps?q=Kulina%20bana%202%2C%20Tuzla&z=16&output=embed" loading="lazy"></iframe>
+  </main>
+  <div id="cta"></div>
+  <section class="container partners-section">
+    <h2>Saradnja</h2>
+    <div class="partners" id="partners-list"></div>
+  </section>
+  <footer id="footer" class="footer"></footer>
+</body>
+</html>
