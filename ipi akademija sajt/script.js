@@ -93,6 +93,8 @@ function renderSharedParts() {
     <a href="#" onclick="otvoriFunZone('whiteboard/index.html'); return false;">Interaktivni Whiteboard</a>
 
     <a href="#" onclick="otvoriFunZone('akvarijum/akvarijumhtml.html'); return false;">Akvarijum</a>
+
+    <a href="#" onclick="otvoriFunZone('bingo/bingohtml.html'); return false;">Bingo</a>
 </div>
     </div>
 </nav>
