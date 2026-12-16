@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision Board</title>
+  <link rel="stylesheet" href="style-visualboard.css" />
+</head>
+<body>
+  <h1>Student Fun Zone - Vision Board</h1>
+
+  <div class="toolbar">
+    <button id="addNoteBtn">+ Post It</button>
+    <button id="addImageBtn">+ Slika</button>
+    <button id="addQuoteBtn">+ Citat</button>
+    <button id="saveBtn">Snimi</button>
+    <button id="clearBtn">Očisti ploču</button>
+    <button onclick="generatePDF()">Snimi kao PDF</button>
+    <button id="emailBtn">Posalji na email</button>
+  </div>
+
+<div id="emailModal" class="modal">
+    <div class="modal-content">
+        <h3>Pošalji VisualBoard mailom</h3>
+
+        <input
+            type="email"
+            id="emailInput"
+            placeholder="Unesite e-mail adresu..."
+        />
+
+        <div class="modal-buttons">
+            <button id="sendEmailBtn">Pošalji</button>
+            <button id="cancelEmailBtn">Poništi</button>
+        </div>
+    </div>
+</div>
+
+
+  <div id="contentToConvert">
+    <div id="board"></div>
+</div>
+
+  <footer>
+    <p>Web programiranje 2026 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="javascript-visualboard.js"></script>
+</body>
+</html>

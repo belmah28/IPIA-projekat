@@ -1,4 +1,3 @@
-// Dodaj zadatak
 const modal = document.getElementById("taskModal");
 const taskInput = document.getElementById("taskInput");
 
@@ -8,7 +7,6 @@ document.getElementById("addTaskBtn").addEventListener("click", () => {
     taskInput.focus();
 });
 
-// Handle modal buttons
 document.getElementById("modalAdd").addEventListener("click", () => {
     let text = taskInput.value.trim();
     if (text === "") return;
@@ -24,7 +22,6 @@ document.getElementById("modalCancel").addEventListener("click", () => {
 });
 
 
-// Kreiraj novi zadatak
 function createTask(text) {
     const task = document.createElement("div");
     task.classList.add("task");
@@ -43,7 +40,6 @@ function createTask(text) {
     return task;
 }
 
-// Handle Drag & Drop
 document.querySelectorAll(".taskList").forEach(list => {
     list.addEventListener("dragover", e => {
         e.preventDefault();
@@ -52,7 +48,6 @@ document.querySelectorAll(".taskList").forEach(list => {
     });
 });
 
-// Ocisti plocu
 const clearModal = document.getElementById("clearModal");
 
 document.getElementById("clearBoardBtn").addEventListener("click", () => {
@@ -65,7 +60,7 @@ document.getElementById("clearYes").addEventListener("click", () => {
     clearModal.style.display = "none";
 });
 
-// “NE – Cancel” button
+
 document.getElementById("clearNo").addEventListener("click", () => {
     clearModal.style.display = "none";
 });
@@ -77,7 +72,7 @@ window.addEventListener("click", e => {
     }
 });
 
-// Snimi plocu kao PNG
+//snimi plocu kao PNG
 document.getElementById("saveBoardBtn").addEventListener("click", () => {
     html2canvas(document.body).then(canvas => {
         const link = document.createElement("a");
@@ -87,7 +82,7 @@ document.getElementById("saveBoardBtn").addEventListener("click", () => {
     });
 });
 
-// ====== Snimanje Kanbana kao PDF ======
+//snimanje Kanbana kao PDF ======
 
 const exportPdfBtn = document.getElementById("exportPdfBtn");
 
@@ -104,4 +99,25 @@ window.addEventListener("click", e => {
     if (e.target === modal) {
         modal.style.display = "none";
     }
+});
+
+//slanje kanabana na e-mail
+
+const emailModal = document.getElementById("emailModal");
+const emailInput = document.getElementById("emailInput");
+
+const emailBtn = document.getElementById("emailBtn");
+const sendEmailBtn = document.getElementById("sendEmailBtn");
+const cancelEmailBtn = document.getElementById("cancelEmailBtn");
+
+//otvaranje pop up prozora
+emailBtn.addEventListener("click", () => {
+    emailModal.style.display = "block";
+    emailInput.value = "";
+    emailInput.focus();
+});
+
+//zatvaranje popup prozora
+cancelEmailBtn.addEventListener("click", () => {
+    emailModal.style.display = "none";
 });

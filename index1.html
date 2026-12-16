@@ -34,7 +34,7 @@
             <h3>Očisti cijelu ploču?</h3>
             <p>Ova se radnja ne može poništiti.</p>
             <div class="modal-buttons">
-                <button id="clearYes" style="background:#e74c3c;">Očisti</button>
+                <button id="clearYes" style="background:#f8b5e4;">Očisti</button>
                 <button id="clearNo">Poništi</button>
             </div>
         </div>
@@ -57,10 +57,30 @@
         </div>
     </div>
 
+<!-- Pop-up prozor za slanje e-maila -->
+<div id="emailModal" class="modal">
+    <div class="modal-content">
+        <h3>Pošalji Whiteboard mailom</h3>
+
+        <input
+            type="email"
+            id="emailInput"
+            placeholder="Unesite e-mail adresu..."
+        />
+
+        <div class="modal-buttons">
+            <button id="sendEmailBtn">Pošalji</button>
+            <button id="cancelEmailBtn">Poništi</button>
+        </div>
+    </div>
+</div>
+
+
     <footer>
-        <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+        <p>Web programiranje 2026 © Internacionalna poslovno-informaciona akademija Tuzla</p>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="javascript1.js"></script>
 </body>
 </html>

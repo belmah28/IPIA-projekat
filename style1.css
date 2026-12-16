@@ -4,10 +4,10 @@ body {
     padding: 30px;
     text-align: center;
     background-image: url("pozadina.jpg");
-    background-size: cover;       /* slika prekrije cijeli ekran */
+    background-size: cover;     
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: fixed; /* slika ostaje na mjestu tokom scrolanja */
+    background-attachment: fixed; 
 }
 
 .buttons {
@@ -69,7 +69,6 @@ button {
     min-height: 200px;
 }
 
-/* Modal background */
 .modal {
     display: none;
     position: fixed;
@@ -81,7 +80,6 @@ button {
     background: #e5b6b6;
 }
 
-/* Modal box */
 .modal-content {
     background: #ffffff;
     width: 300px;
@@ -104,7 +102,6 @@ button {
     border: 1px solid #ccc;
 }
 
-/* Buttons */
 .modal-buttons {
     margin-top: 20px;
 }

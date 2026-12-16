@@ -1,0 +1,37 @@
+body {
+    margin: 0;
+    font-family: "Raleway", sans-serif;
+    color: #323232;
+    line-height: 1.6;
+    background-color: #96b3f3;
+    font-family: "Segoe UI", Tahoma, sans-serif; 
+    overflow: hidden;
+    text-align: center;
+}
+.buttons {
+    margin-bottom: 20px;
+}
+
+button:hover {
+  background: #230ead;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    background: #230ead;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+th, td {
+  border: 3px solid #000000;
+  border-radius: 10px;
+  padding: 25px;
+}
+
+table {
+    margin: 0 auto;
+}
