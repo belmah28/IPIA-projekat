@@ -7,12 +7,13 @@
     <link rel="stylesheet" href="style-bingo.css">
 </head>
 <body>
-
+<div class="content" id="contentToConvert">
     <h1>Bingo</h1>
 
-    <div class="buttons">
-        <button id="textBtn">Pravila</button>
-    </div>
+    <p>Skupi 5 potpisa zaredom - BINGO!</p>
+    <p>Jedna osoba vam moze dati samo dva potpisa.</p>
+     <button onclick="generatePDF()">Preuzmi kao PDF</button>
+</div>
 <table>
     <tr>
         <td>Putovao je van zemlje.</td>
@@ -72,16 +73,11 @@
     </div>
 </div>
 
-
-
-    <div class="buttons">
-        <button id="exportPdfBtn">Preuzmi kao PDF</button>
-    </div>
-
     <footer>
         <p>Web programiranje 2026 © Internacionalna poslovno-informaciona akademija Tuzla</p>
     </footer>
 
-    <script src="javascript-bingo.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="javascript-bingo.js"></script>
 </body>
 </html>
